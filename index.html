@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empire X Tycoon</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="intro-modal">
+        <div class="intro-content">
+            <h2>EMPIRE X : ORIGINS</h2>
+            <p>Vous commencez avec une webcam bas de gamme et un rêve un peu sale.</p>
+            <p>Votre but ? Devenir le <strong>ROI DU X</strong>.</p>
+            <p>Générez des vues, recrutez des stars, et évitez la censure.</p>
+            <p style="color: #ff4444; margin-top: 20px;"><em>Attention : Certaines stars aiment un peu trop apparaître à l'écran...</em></p>
+            <button id="start-game-btn">LANCER LE BUSINESS</button>
+        </div>
+    </div>
+
+    <div id="bouncing-heads-container"></div>
+
+    <div id="game-container-fullscreen">
+        
+        <div class="left-panel glass-panel">
+            <header class="retro-header">
+                <h1>XXX TYCOON</h1>
+            </header>
+
+            <div id="personnage">
+                <img id="ami-sprite" src="assets/head-of-friend.png" alt="Le Boss">
+            </div>
+
+            <div id="stats">
+                <p>VUES : <span id="score">0</span></p>
+                <p>TRAFIC : <span id="auto-prod">0</span> /s</p>
+            </div>
+
+            <button id="main-action" class="arcade-button">
+                Lancer un Live (+1)
+            </button>
+        </div>
+        
+        <div id="upgrades-container" class="right-panel glass-panel">
+            <h2>INVESTISSEMENTS</h2>
+            </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

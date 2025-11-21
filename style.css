@@ -1,0 +1,149 @@
+/* --- PALETTE LUXE & X (Ambiance Grand Patron) --- */
+:root {
+    --luxe-gold: #ffd700;      /* Or brillant */
+    --luxe-wood: #3e2723;      /* Bois très foncé */
+    --luxe-red: #880e4f;       /* Rouge velours/bordeaux */
+    --luxe-cream: #fff8e1;     /* Crème pour le texte */
+    --panel-bg: rgba(30, 15, 10, 0.9); /* Fond très sombre et boisé */
+}
+
+/* --- CONFIGURATION GÉNÉRALE --- */
+body {
+    font-family: 'VT323', monospace;
+    margin: 0;
+    padding: 20px;
+    height: 100vh;
+    box-sizing: border-box;
+    background-color: #000;
+    /* NOUVELLE IMAGE DE FOND */
+    background-image: url('assets/bureau-luxe.png'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--luxe-cream);
+    overflow: hidden;
+}
+
+/* --- BOÎTE D'INTRO (MODAL) --- */
+#intro-modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000;
+}
+.intro-content {
+    background-color: var(--luxe-wood);
+    color: var(--luxe-gold);
+    border: 4px solid var(--luxe-gold);
+    padding: 40px;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.2);
+}
+.intro-content h2 { font-size: 3em; margin-top: 0; text-shadow: 2px 2px #000; }
+.intro-content p { font-size: 1.5em; line-height: 1.4; color: var(--luxe-cream); }
+#start-game-btn {
+    background: var(--luxe-gold); color: var(--luxe-wood);
+    border: none; padding: 15px 40px;
+    font-size: 1.8em; font-family: 'VT323', monospace; cursor: pointer;
+    margin-top: 20px; font-weight: bold;
+}
+#start-game-btn:hover { background: #fff; transform: scale(1.05); }
+
+
+/* --- CONTENEUR DES TÊTES (Abella & co) --- */
+#bouncing-heads-container {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 500;
+}
+.bouncing-head { position: absolute; width: 100px; height: auto; filter: drop-shadow(0 0 10px gold); }
+
+
+/* --- LAYOUT DU JEU --- */
+#game-container-fullscreen {
+    display: grid;
+    grid-template-columns: 1fr 2fr; 
+    gap: 40px;
+    height: calc(100vh - 40px);
+    max-width: 1600px;
+    margin: 0 auto;
+    position: relative; z-index: 10;
+}
+
+/* --- PANNEAUX EN VERRE FUMÉ/BOIS --- */
+.glass-panel {
+    background-color: var(--panel-bg);
+    border: 2px solid var(--luxe-wood);
+    border-top: 4px solid var(--luxe-gold); /* Petite touche dorée en haut */
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+/* --- COLONNE DE GAUCHE --- */
+.left-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+.retro-header h1 {
+    color: var(--luxe-gold);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    font-size: 3.5em; margin-bottom: 20px; text-align: center; letter-spacing: 2px;
+}
+
+/* Image du Patron (Ton pote) */
+#ami-sprite {
+    width: 220px; height: 220px;
+    border: 5px solid var(--luxe-gold);
+    border-radius: 50%; object-fit: cover; margin-bottom: 30px;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+#stats {
+    border: 1px solid var(--luxe-gold);
+    background: rgba(0,0,0,0.5);
+    padding: 20px; width: 100%; text-align: center;
+    font-size: 1.8em; margin-bottom: 30px; color: var(--luxe-gold);
+}
+
+/* Le Gros Bouton */
+.arcade-button {
+    background: linear-gradient(to bottom, #b71c1c, #880e4f); /* Dégradé Rouge Riche */
+    color: white;
+    border: 4px solid var(--luxe-gold);
+    padding: 25px; font-size: 2.2em; font-family: 'VT323', monospace;
+    cursor: pointer; width: 100%; border-radius: 10px;
+    text-shadow: 2px 2px 0 #000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+.arcade-button:active { transform: scale(0.98); }
+.arcade-button:hover { filter: brightness(1.2); }
+
+/* --- COLONNE DE DROITE --- */
+.right-panel { overflow-y: auto; }
+.right-panel::-webkit-scrollbar { width: 10px; }
+.right-panel::-webkit-scrollbar-track { background: var(--luxe-wood); }
+.right-panel::-webkit-scrollbar-thumb { background: var(--luxe-gold); border-radius: 5px; }
+
+#upgrades-container h2 {
+    color: var(--luxe-cream); border-bottom: 2px solid var(--luxe-gold);
+    padding-bottom: 15px; margin-top: 0; font-size: 2.5em; text-align: center;
+}
+
+.upgrade-item {
+    background: linear-gradient(to right, rgba(62, 39, 35, 0.9), rgba(40, 20, 10, 0.9));
+    border: 1px solid var(--luxe-gold);
+    padding: 20px; margin-bottom: 15px; border-radius: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: transform 0.2s;
+}
+.upgrade-item:hover { transform: translateX(5px); border-color: #fff; }
+
+.upgrade-info strong { color: var(--luxe-gold); font-size: 1.4em; display: block; margin-bottom: 5px;}
+.upgrade-effect { color: #bbb; font-size: 1.1em; }
+
+.upgrade-button {
+    background: var(--luxe-gold); color: #000;
+    border: none; padding: 10px 25px;
+    font-family: 'VT323', monospace; font-size: 1.3em; cursor: pointer;
+    border-radius: 5px; font-weight: bold;
+}
+.upgrade-button:disabled { background: #444; color: #777; cursor: not-allowed; }
